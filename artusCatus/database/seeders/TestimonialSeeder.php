@@ -11,6 +11,7 @@ class TestimonialSeeder extends Seeder
      */
     public function run(): void
     {
+        //method create() akan membuat data baru di tabel testimonials dengan data yg diberikan dalam bentuk array
         Testimonial::create([
             'name' => 'Alya',
             'message' => 'Produknya lucu banget! Hasilnya rapi dan sesuai ekspektasi.',

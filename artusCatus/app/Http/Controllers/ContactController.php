@@ -7,7 +7,9 @@ use Illuminate\Http\Request;
 class ContactController extends Controller
 {
     public function contact(){
+        //ambil seluruh data faq dr tabeel faqs lewat model Faq
         $faqs = Faq::all();
+        //kirim semua data ke view contact.blade.php
         return view('contact', [
             'title' => 'Contact | Artus Catus',
             'pagetitle' => 'Contact Us',

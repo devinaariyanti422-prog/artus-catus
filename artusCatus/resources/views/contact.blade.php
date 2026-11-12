@@ -4,10 +4,12 @@
 
 <div class="contact-page">
     <section class="contact-header">
+    {{--nampilin judul halaman--}}
         <h1>{{ $pagetitle }}</h1>
         <p>Have questions or want to place an order? We'd love to hear from you!</p>
     </section>
 
+    {{-- FAQ: Menampilkan daftar pertanyaan dan jawaban dari database. --}}
     <section class="faq-section">
         <h2>Frequently Asked Questions</h2>
         <p class="section-subtitle">
@@ -15,6 +17,7 @@
         </p>
 
         <div class="faq-list">
+        {{-- looping seluruh data FAQ yang dikirim ContactController. --}}
             @forelse ($faqs as $faq)
                 <details class="faq-item">
                     <summary>
@@ -38,6 +41,7 @@
             <div class="contact-card">
                 <div class="contact-icon">💬</div>
                 <h3>WhatsApp</h3>
+                {{-- Menampilkan informasi dan link WhatsApp dari Controller. --}}
                 <p>{{ $phone }}</p>
                 <a href="{{ $whatsapp }}"
                    target="_blank"
@@ -59,6 +63,7 @@
         </div>
     </section>
 
+    {{--menampilkan panduan pembelian secara statis. --}}
     <section class="order-section">
         <h2>How to Order</h2>
         <p class="section-subtitle">

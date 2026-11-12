@@ -9,9 +9,12 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
+    //dijalankan saat migration dijalanin
     public function up(): void
     {
+        //Membuat tabel testimonials dan menentukan struktur kolomnya menggunakan Blueprint.
         Schema::create('testimonials', function (Blueprint $table) {
+            //definisikan kolom2 yg akan dibuat di table testimonials
             $table->id();
             $table->string('name');
             $table->text('message');
@@ -23,8 +26,10 @@ return new class extends Migration
     /**
      * Reverse the migrations.
      */
+    //dijalankan saat migration di rollback
     public function down(): void
     {
+        //akan hapus tabel testimonials jika tabel nya ada
         Schema::dropIfExists('testimonials');
     }
 };

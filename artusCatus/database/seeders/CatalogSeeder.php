@@ -1,7 +1,11 @@
 <?php
 
+//utk masukin data awal ke database tanpa harus masukin manual ke phpmyadmin, bisa pake seeder
+
 namespace Database\Seeders;
 use Illuminate\Database\Seeder;
+
+//Mengimpor Model Catalog untuk memasukkan data ke tabel catalogs.
 use App\Models\Catalog;
 
 class CatalogSeeder extends Seeder
@@ -9,8 +13,12 @@ class CatalogSeeder extends Seeder
     /**
      * Run the database seeds.
      */
+
+    //method run berisi data yg akn dimasukin ke database, method ini akan dijalankan saat seeder dijalankan
     public function run(): void
     {
+        //pake model catalog utk masukin 1 data produk ke database
+        //method create() akan membuat data baru di tabel catalogs dengan data yg diberikan dalam bentuk array
         Catalog::create([
             'name' => 'Strength within solitude',
             'description' => 'A painting that represents strength and solitude,

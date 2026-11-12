@@ -2,7 +2,7 @@
    ARTUS CATUS - GLOBAL STYLES
 ======================================== */
 
-/* [BARU] Font dari Google Fonts: Fraunces (judul) + DM Sans (teks) */
+/* Font dari Google Fonts: Fraunces (judul) + DM Sans (teks) */
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@500;600;700&display=swap');
 
 :root {
@@ -19,17 +19,17 @@
     --container-width: 1440px;
     --page-padding: 4%;
 
-    /* [BARU] variabel tambahan untuk efek */
+    /* variabel tambahan untuk efek */
     --bg-soft: #F4F8FC;
     --midnight-light: #30466E;
     --shadow-soft: 0 4px 14px rgba(28, 43, 72, 0.08);
     --shadow-hover: 0 12px 28px rgba(28, 43, 72, 0.16);
 
-    /* [BARU] font */
+    /* font */
     --font-heading: 'Fraunces', Georgia, serif;
     --font-body: 'DM Sans', Arial, sans-serif;
 
-    /* [BARU] warna untaian manik-manik (lihat bagian BEAD STRAND) */
+    /* warna untaian manik-manik (lihat bagian BEAD STRAND) */
     --bead-a: var(--cerulean);
     --bead-b: var(--midnight-light);
     --thread: var(--baby-blue);
@@ -47,10 +47,10 @@ html {
 }
 
 body {
-    font-family: var(--font-body); /* [UBAH] dari Arial */
+    font-family: var(--font-body);
     color: var(--midnight);
-    background-color: var(--bg-soft); /* [UBAH] dari var(--white) */
-    /* [BARU] motif titik halus + glow biru, biar background gak polos */
+    background-color: var(--bg-soft);
+    /* motif titik halus + glow biru, biar background gak polos */
     background-image:
         radial-gradient(circle at 8% 15%, rgba(167, 199, 231, 0.45) 0, transparent 35%),
         radial-gradient(circle at 92% 55%, rgba(142, 177, 209, 0.35) 0, transparent 35%),
@@ -70,7 +70,7 @@ img {
     max-width: 100%;
 }
 
-/* [BARU] semua judul pakai font Fraunces */
+/* semua judul pakai font Fraunces */
 h1,
 h2,
 h3 {
@@ -79,7 +79,7 @@ h3 {
     letter-spacing: -0.01em;
 }
 
-/* [BARU] garis fokus saat navigasi pakai keyboard */
+/* garis fokus saat navigasi pakai keyboard */
 a:focus-visible,
 summary:focus-visible {
     outline: 3px solid var(--cerulean);
@@ -97,17 +97,17 @@ summary:focus-visible {
 }
 
 .section {
-    margin-bottom: 96px; /* [UBAH] dari 80px, lebih lega */
+    margin-bottom: 96px;
 }
 
 .section h2 {
-    font-size: clamp(30px, 3.4vw, 42px); /* [UBAH] dari clamp(26px, 3vw, 34px) */
+    font-size: clamp(30px, 3.4vw, 42px);
     line-height: 1.15;
     margin-bottom: 16px;
 }
 
 .section-intro {
-    max-width: 520px; /* [UBAH] dari 420px */
+    max-width: 520px;
 }
 
 /* ========================================
@@ -202,51 +202,42 @@ summary:focus-visible {
 ======================================== */
 
 .hero {
-    position: relative; /* [BARU] supaya lingkaran dekorasi bisa diposisikan */
-    min-height: 480px;  /* [UBAH] dari 380px */
+    position: relative;
+    min-height: 480px;
     display: grid;
-    grid-template-columns: 1.1fr 0.9fr; /* [UBAH] teks sedikit lebih lebar */
+    grid-template-columns: 1.1fr 0.9fr;
     align-items: center;
     gap: 56px;
 
-    margin: 8px 0 88px; /* [UBAH] dari 28px, karena navbar sekarang sudah punya jarak bawah */
-    padding: 64px; /* [UBAH] dari 44px */
+    margin: 8px 0 88px;
+    padding: 64px;
 
-    /* [UBAH] gradasi dari platinum ke baby blue */
+    /* gradasi dari platinum ke baby blue */
     background: linear-gradient(135deg, var(--platinum) 0%, var(--light-blue-grey) 55%, var(--baby-blue) 100%);
     border-radius: 32px;
     box-shadow: var(--shadow-soft);
     overflow: hidden;
 }
 
-/* [BARU] lingkaran lembut di belakang foto biar ada kedalaman */
-.hero::before {
-    content: "";
-    position: absolute;
-    top: 50%;
-    right: 4%;
-    width: 520px;
-    height: 520px;
-    transform: translateY(-50%);
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.45);
-}
+/* [FIX] .hero::before (lingkaran pucat) DIHAPUS.
+   Lingkaran pucat sekarang dibuat dari box-shadow di img.hero-image,
+   jadi selalu sepusat dengan foto dan ring biru. */
 
-/* [BARU] isi hero harus di atas lingkaran */
+/* isi hero harus di atas dekorasi */
 .hero-content,
 img.hero-image {
     position: relative;
 }
 
 .hero-content h1 {
-    font-size: clamp(38px, 4.6vw, 62px); /* [UBAH] dari clamp(34px, 4vw, 54px) */
+    font-size: clamp(38px, 4.6vw, 62px);
     line-height: 1.08;
     margin-bottom: 22px;
 }
 
 .hero-content p {
     max-width: 460px;
-    font-size: 17px; /* [UBAH] dari 15px */
+    font-size: 17px;
     line-height: 1.7;
     color: var(--midnight);
     margin-bottom: 32px;
@@ -254,21 +245,21 @@ img.hero-image {
 
 .button-primary {
     display: inline-block;
-    padding: 14px 32px; /* [UBAH] dari 11px 24px, tombol lebih besar */
+    padding: 14px 32px;
 
     color: var(--white);
-    background: linear-gradient(135deg, var(--midnight), var(--midnight-light)); /* [UBAH] */
+    background: linear-gradient(135deg, var(--midnight), var(--midnight-light));
     text-decoration: none;
-    font-size: 15px; /* [UBAH] dari 14px */
+    font-size: 15px;
     font-weight: 500;
 
     border-radius: 30px;
-    box-shadow: 0 4px 12px rgba(28, 43, 72, 0.25); /* [BARU] */
-    transition: transform 0.2s ease, box-shadow 0.2s ease; /* [UBAH] */
+    box-shadow: 0 4px 12px rgba(28, 43, 72, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .button-primary:hover {
-    transform: translateY(-2px); /* [UBAH] dari ganti warna jadi naik sedikit */
+    transform: translateY(-2px);
     box-shadow: 0 8px 18px rgba(28, 43, 72, 0.3);
 }
 
@@ -277,7 +268,7 @@ img.hero-image {
     min-height: 260px;
 }
 
-/* [UBAH] foto hero: bulat penuh + garis bingkai tipis */
+/* foto hero: bulat penuh + garis bingkai tipis */
 img.hero-image {
     justify-self: center;
     width: 100%;
@@ -288,10 +279,11 @@ img.hero-image {
     border-radius: 50%;
     outline: 2px solid var(--midnight-light);
     outline-offset: 12px;
-    box-shadow: var(--shadow-hover);
+    /* [FIX] spread 50px = lingkaran pucat di belakang foto, selalu sepusat */
+    box-shadow: 0 0 0 50px rgba(255, 255, 255, 0.45), var(--shadow-hover);
 }
 
-/* [BARU] satu animasi saat halaman dibuka: teks lalu foto muncul naik pelan */
+/* satu animasi saat halaman dibuka: teks lalu foto muncul naik pelan */
 @keyframes rise-in {
     from {
         opacity: 0;
@@ -311,7 +303,7 @@ img.hero-image {
     animation: rise-in 0.7s ease-out 0.15s both;
 }
 
-/* [BARU] hormati pengguna yang mematikan animasi di perangkatnya */
+/* hormati pengguna yang mematikan animasi di perangkatnya */
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
@@ -327,7 +319,7 @@ img.hero-image {
    WHY ARTUS CATUS (ABOUT SECTION - HOME)
 ======================================== */
 
-/* [UBAH] jadi panel biru gelap supaya halaman punya kontras terang-gelap */
+/* panel biru gelap supaya halaman punya kontras terang-gelap */
 .about-section {
     --bead-b: var(--platinum); /* manik kedua dibuat terang agar kelihatan di latar gelap */
 
@@ -353,14 +345,14 @@ img.hero-image {
     gap: 40px 60px;
 }
 
-/* [UBAH] statistik: bukan kartu lagi, cukup angka besar + garis tipis di atasnya */
+/* statistik: angka besar + garis tipis di atasnya */
 .stat-item {
     padding-top: 20px;
     border-top: 1px solid rgba(167, 199, 231, 0.35);
 }
 
 .stat-item h3 {
-    font-size: clamp(38px, 4vw, 52px); /* [UBAH] dari 34px */
+    font-size: clamp(38px, 4vw, 52px);
     line-height: 1.1;
     margin-bottom: 6px;
     color: var(--white);
@@ -372,33 +364,34 @@ img.hero-image {
 }
 
 
-/* ABOUT US PAGE */
+/* ========================================
+   ABOUT US PAGE
+======================================== */
 
 .about-page {
     width: 100%;
-    font-family: var(--font-body); /* [UBAH] dari Arial */
+    font-family: var(--font-body);
     color: #354247;
 }
 
 /* HEADER */
 .about-header {
     text-align: center;
-    /* [UBAH] dari #e9edef (abu) jadi gradasi biru */
     background: linear-gradient(135deg, var(--light-blue-grey), var(--baby-blue));
     padding: 55px 20px;
 }
 
 .about-header h1 {
-    font-size: 52px;      /* [UBAH] dari 42px */
-    line-height: 1.2;     /* [BARU] ngurangin jarak bawaan dari body (1.6) */
-    margin-bottom: 8px;   /* [UBAH] dari 12px */
-    color: var(--midnight); /* [BARU] */
+    font-size: 52px;
+    line-height: 1.2;
+    margin-bottom: 8px;
+    color: var(--midnight);
 }
 
 .about-header p {
-    font-size: 19px;      /* [UBAH] dari 15px */
-    line-height: 1.5;     /* [BARU] */
-    color: var(--midnight); /* [UBAH] dari #667176 biar kebaca di bg biru */
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--midnight);
 }
 
 /* HISTORY AND PURPOSE */
@@ -420,7 +413,7 @@ img.hero-image {
 .about-text h2 {
     font-size: 26px;
     margin-bottom: 15px;
-    color: var(--midnight); /* [BARU] */
+    color: var(--midnight);
 }
 
 .about-text p {
@@ -435,8 +428,8 @@ img.hero-image {
     min-width: 0;
     height: 260px;
     background-color: #dce1e3;
-    border-radius: 16px; /* [UBAH] dari 4px */
-    box-shadow: var(--shadow-soft); /* [BARU] */
+    border-radius: 16px;
+    box-shadow: var(--shadow-soft);
     overflow: hidden;
 }
 
@@ -450,7 +443,7 @@ img.hero-image {
 
 /* PURPOSE SECTION */
 .about-purpose {
-    background-color: #E6EFF8; /* [UBAH] dari #edf0f1 (abu) jadi biru muda */
+    background-color: #E6EFF8;
 }
 
 /* VALUES */
@@ -471,8 +464,8 @@ img.hero-image {
 }
 
 .value-item {
-    padding: 20px 16px; /* [UBAH] dari 10px */
-    background-color: var(--white); /* [BARU] jadi kartu */
+    padding: 20px 16px;
+    background-color: var(--white);
     border: 1px solid var(--light-blue-grey);
     border-radius: 14px;
     box-shadow: var(--shadow-soft);
@@ -485,7 +478,7 @@ img.hero-image {
 }
 
 .value-icon {
-    background: linear-gradient(135deg, var(--baby-blue), var(--cerulean)); /* [UBAH] dari abu */
+    background: linear-gradient(135deg, var(--baby-blue), var(--cerulean));
     width: 55px;
     height: 55px;
     border-radius: 50%;
@@ -537,7 +530,9 @@ img.hero-image {
 }
 
 
-/* PRODUCT CATALOG */
+/* ========================================
+   PRODUCT CATALOG
+======================================== */
 
 .catalog-section {
     display: flex;
@@ -556,27 +551,26 @@ img.hero-image {
     min-width: 0;
 }
 
-/* [UBAH] .product-image itu <div> pembungkus, jadi ukurannya diatur di sini
-   (dibalikin ke aspect-ratio; height: 100% bikin teks keluar dari kartu) */
+/* .product-image itu <div> pembungkus, jadi ukurannya diatur di sini */
 .product-image {
     width: 100%;
     aspect-ratio: 3 / 4;
     margin-bottom: 14px;
-    overflow: hidden; /* [BARU] */
+    overflow: hidden;
 }
 
-/* [BARU] aturan object-fit dipindah ke <img> di dalam div */
+/* aturan object-fit untuk <img> di dalam div */
 .product-image img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 0.5s ease; /* [BARU] untuk efek zoom saat hover */
+    transition: transform 0.5s ease; /* untuk efek zoom saat hover */
 }
 
 .product-card h3 {
-    font-size: 19px; /* [UBAH] dari 17px */
-    line-height: 1.4; /* [UBAH] dari 2 */
+    font-size: 19px;
+    line-height: 1.4;
     margin-bottom: 6px;
 }
 
@@ -586,17 +580,17 @@ img.hero-image {
     line-height: 1.6;
 }
 
-/* [BARU] kartu produk di home (khusus .product-grid, halaman catalog gak kena) */
+/* kartu produk di home (khusus .product-grid, halaman catalog gak kena) */
 .product-grid .product-card {
     background-color: var(--white);
     border: 1px solid var(--light-blue-grey);
-    border-radius: 20px; /* [UBAH] dari 14px */
+    border-radius: 20px;
     box-shadow: var(--shadow-soft);
     overflow: hidden;
     transition: box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
-/* [UBAH] hover: fotonya yang zoom pelan, kartunya tidak naik */
+/* hover: fotonya yang zoom pelan, kartunya tidak naik */
 .product-grid .product-card:hover {
     box-shadow: var(--shadow-hover);
     border-color: var(--cerulean);
@@ -619,9 +613,12 @@ img.hero-image {
 }
 
 
-/* TESTIMONIALS */
+/* ========================================
+   TESTIMONIALS
+======================================== */
+
 .testimonials-section {
-    background-color: transparent; /* [UBAH] dari var(--white) biar ikut bg halaman */
+    background-color: transparent;
 }
 
 .testimonials-grid {
@@ -632,21 +629,21 @@ img.hero-image {
 }
 
 .testimonial-card {
-    position: relative; /* [BARU] untuk tanda kutip di pojok */
+    position: relative; /* untuk tanda kutip di pojok */
     overflow: hidden;
     background-color: var(--white);
     border: 1px solid var(--light-blue-grey);
-    border-radius: 20px; /* [UBAH] dari 12px */
-    box-shadow: var(--shadow-soft); /* [BARU] */
-    transition: transform 0.25s ease, box-shadow 0.25s ease; /* [BARU] */
+    border-radius: 20px;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .testimonial-card:hover {
-    transform: translateY(-4px); /* [BARU] */
+    transform: translateY(-4px);
     box-shadow: var(--shadow-hover);
 }
 
-/* [BARU] tanda kutip besar di pojok kanan atas kartu */
+/* tanda kutip besar di pojok kanan atas kartu */
 .testimonial-card::before {
     content: "\201C"; /* karakter “ */
     position: absolute;
@@ -671,7 +668,7 @@ img.hero-image {
 
 .testimonial-rating {
     margin-bottom: 16px;
-    color: #F4B400; /* [UBAH] dari var(--midnight), emas biar sama kayak bintang di catalog */
+    color: #F4B400;
     letter-spacing: 3px;
 }
 
@@ -693,7 +690,7 @@ img.hero-image {
     font-size: 13px;
 }
 
-/* [BARU] bintang rating emas. Harus lebih spesifik dari rule span di atas,
+/* bintang rating emas. Harus lebih spesifik dari rule span di atas,
    kalau tidak warnanya ketimpa jadi abu-abu */
 .testimonial-content .testimonial-rating span {
     color: #F4B400;
@@ -716,11 +713,13 @@ img.hero-image {
     }
 }
 
-/*CATALOG PAGE*/
+
+/* ========================================
+   CATALOG PAGE
+======================================== */
 
 .catalog-header {
     text-align: center;
-    /* [UBAH] dari warna flat jadi gradasi biru + garis bawah */
     background: linear-gradient(135deg, var(--light-blue-grey) 0%, var(--baby-blue) 100%);
     border-bottom: 1px solid var(--cerulean);
     padding: 45px 20px;
@@ -752,16 +751,16 @@ img.hero-image {
 
 .catalog-page .product-card {
     display: flex;
-    flex-direction: column; 
-    background-color: var(--white); /* [BARU] */
+    flex-direction: column;
+    background-color: var(--white);
     border: 1px solid var(--light-blue-grey);
     border-radius: 12px;
-    box-shadow: var(--shadow-soft); /* [BARU] */
+    box-shadow: var(--shadow-soft);
     overflow: hidden;
-    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; /* [BARU] */
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
-/* [BARU] efek hover kartu produk */
+/* efek hover kartu produk */
 .catalog-page .product-card:hover {
     transform: translateY(-6px);
     box-shadow: var(--shadow-hover);
@@ -784,7 +783,7 @@ img.hero-image {
 
 .product-price {
     margin-top: auto;
-    padding-top: 10px; 
+    padding-top: 10px;
     font-weight: 700;
     color: var(--midnight);
     margin-bottom: 0;
@@ -793,20 +792,19 @@ img.hero-image {
 .testimonial-section h2 {
     font-size: clamp(26px, 3vw, 34px);
     margin-bottom: 20px;
-    /* [UBAH] garis biru di bawah judul diganti motif manik-manik (lihat BEAD STRAND) */
+    /* garis di bawah judul = motif manik-manik (lihat BEAD STRAND) */
 }
 
 .testimonial-list {
     display: flex;
     gap: 20px;
-    padding: 6px 4px 16px; /* [UBAH] ditambah ruang atas/samping biar shadow gak kepotong */
+    padding: 6px 4px 16px; /* ruang atas/samping biar shadow gak kepotong */
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    /* [BARU] scrollbar warna biru */
     scrollbar-color: var(--cerulean) var(--platinum);
 }
 
-/* [BARU] scrollbar versi Chrome/Edge/Safari */
+/* scrollbar versi Chrome/Edge/Safari */
 .testimonial-list::-webkit-scrollbar {
     height: 10px;
 }
@@ -829,7 +827,7 @@ img.hero-image {
     flex: 0 0 320px;
     scroll-snap-align: start;
     padding: 24px;
-    border-left: 4px solid var(--baby-blue); /* [BARU] garis aksen kiri */
+    border-left: 4px solid var(--baby-blue); /* garis aksen kiri */
 }
 
 .testimonial-icon {
@@ -911,7 +909,7 @@ img.hero-image {
 }
 
 
-/* [BARU] HOME RESPONSIVE: hero & "Why Artus Catus" jadi 1 kolom di layar kecil */
+/* HOME RESPONSIVE: hero & "Why Artus Catus" jadi 1 kolom di layar kecil */
 @media (max-width: 768px) {
     .hero,
     .about-section {
@@ -923,12 +921,10 @@ img.hero-image {
         padding: 40px 28px;
     }
 
-    .hero::before {
-        display: none; /* lingkaran dekorasi disembunyikan di layar kecil */
-    }
-
     img.hero-image {
         max-width: 320px;
+        /* [FIX] lingkaran pucat disembunyikan di layar kecil */
+        box-shadow: var(--shadow-hover);
     }
 
     .about-section {
@@ -952,22 +948,22 @@ img.hero-image {
    NAVBAR
 ======================================== */
 
-/* [UBAH] pembungkus navbar sekarang transparan, bentuk kapsulnya ada di .navbar */
+/* pembungkus navbar transparan, bentuk kapsulnya ada di .navbar */
 .site-header {
     width: 100%;
-    padding-top: 14px;   /* [BARU] jarak dari tepi atas layar, biar terlihat melayang */
-    margin-bottom: 20px; /* [BARU] jarak ke konten di bawahnya */
+    padding-top: 14px;   /* jarak dari tepi atas layar, biar terlihat melayang */
+    margin-bottom: 20px; /* jarak ke konten di bawahnya */
     /* navbar tetap nempel di atas saat scroll */
     position: sticky;
     top: 0;
     z-index: 100;
 }
 
-/* [UBAH] navbar jadi kapsul melayang (bukan kotak penuh lagi) */
+/* navbar jadi kapsul melayang */
 .navbar {
-    width: calc(100% - var(--page-padding) * 2); /* [UBAH] dari 92%, supaya selalu sejajar dengan konten */
+    width: calc(100% - var(--page-padding) * 2);
     max-width: var(--container-width);
-    min-height: 72px; /* [UBAH] dari 82px */
+    min-height: 72px;
     margin: 0 auto;
     padding: 0 12px 0 28px;
 
@@ -983,15 +979,15 @@ img.hero-image {
 }
 
 .navbar-logo {
-    color: var(--white); /* [UBAH] dari var(--midnight) karena navbar sekarang gelap */
-    font-family: var(--font-heading); /* [BARU] */
+    color: var(--white);
+    font-family: var(--font-heading);
     font-size: 24px;
     font-weight: 700;
     letter-spacing: 1.5px;
     text-decoration: none;
     white-space: nowrap;
 
-    /* [BARU] gambar logo dan tulisan ARTUS CATUS sejajar */
+    /* gambar logo dan tulisan ARTUS CATUS sejajar */
     display: flex;
     align-items: center;
     gap: 12px;
@@ -1001,18 +997,18 @@ img.hero-image {
 .navbar-logo img {
     width: 44px;
     height: 44px;
-    flex-shrink: 0;       /* stops the image from being squeezed or stretched by flex */
+    flex-shrink: 0;       /* supaya gambar tidak gepeng/melar oleh flex */
     object-fit: cover;
     background-color: var(--white);
     border-radius: 50%;
-    padding: 0;           /* your logo is already a circle, so no inner padding needed */
+    padding: 0;           /* logo sudah bulat, tidak perlu padding */
 }
 
-/* [UBAH] menu dibungkus kapsul sendiri di dalam navbar */
+/* menu dibungkus kapsul sendiri di dalam navbar */
 .navbar-menu {
     display: flex;
     align-items: center;
-    gap: 4px; /* [UBAH] dari 32px, jarak antar menu sekarang dari padding link */
+    gap: 4px;
     padding: 6px;
     background-color: rgba(255, 255, 255, 0.1);
     border: 1px solid rgba(255, 255, 255, 0.12);
@@ -1020,23 +1016,23 @@ img.hero-image {
 }
 
 .navbar-menu a {
-    padding: 10px 22px; /* [UBAH] dari 4px 0, jadi area klik berbentuk pill */
+    padding: 10px 22px;
     color: var(--platinum);
     font-size: 15px;
     font-weight: 500;
     text-decoration: none;
-    white-space: nowrap; 
+    white-space: nowrap;
     border-radius: 999px;
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* [UBAH] hover: latar pill tipis (sebelumnya garis bawah) */
+/* hover: latar pill tipis */
 .navbar-menu a:hover {
     background-color: rgba(255, 255, 255, 0.14);
     color: var(--white);
 }
 
-/* [BARU] menu untuk halaman yang sedang dibuka (class "active" dipasang di Blade) */
+/* menu untuk halaman yang sedang dibuka (class "active" dipasang di Blade) */
 .navbar-menu a.active,
 .navbar-menu a[aria-current="page"] {
     background-color: var(--baby-blue);
@@ -1050,10 +1046,9 @@ img.hero-image {
 .site-footer {
     --bead-b: var(--platinum); /* manik kedua dibuat terang agar kelihatan di latar gelap */
 
-    padding: 32px 5% 28px; /* [UBAH] dari 24px 5% */
+    padding: 32px 5% 28px;
     margin-top: 40px;
 
-    /* [UBAH] dari warna flat jadi gradasi */
     background: linear-gradient(135deg, var(--midnight) 0%, var(--midnight-light) 100%);
     color: var(--white);
     text-align: center;
@@ -1067,7 +1062,7 @@ img.hero-image {
         justify-content: center;
         padding: 16px 12px;
         gap: 14px;
-        border-radius: 28px; /* [BARU] kapsul yang tinggi di HP diganti sudut membulat biasa */
+        border-radius: 28px; /* kapsul yang tinggi di HP diganti sudut membulat biasa */
     }
 
     .navbar-logo {

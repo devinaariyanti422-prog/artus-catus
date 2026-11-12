@@ -1,5 +1,8 @@
 <?php
 
+//ngatur alur proses aplikasi, dari nerima request, ambil data lewat Model jika diperlukan,
+//hingga mengirimkan data tersebut ke View.
+
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
@@ -8,6 +11,7 @@ class AboutUsController extends Controller
 {
     public function about(){
         return view('aboutUs', [
+            //ngirim title, subtitle, pagetitle, history, purpose, values ke view aboutUs.blade.php
             'title' => 'About Us | Artus Catus',
             'subtitle' => 'More than just handmade creations, it is about our story, values, and purpose.',
             'pagetitle' => 'About Us',

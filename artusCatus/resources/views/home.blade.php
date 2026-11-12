@@ -1,6 +1,9 @@
-@extends('layouts.mainlayout')
-@section('title', 'Home | Artus Catus')
-@section('content')
+@extends('layouts.mainlayout') 
+{{--pake mainlayout utk template utama web, jd navbar dan footer gk perlu buat ulang--}}
+@section('title', 'Home | Artus Catus') 
+{{--ngisi bagian trtntu pd layout, disini utk mntukan title hlmn yg ditampilkan--}}
+@section('content') 
+{{--mnntkan bagian content yg akn dimskn ke mainlayout--}}
 
 <div class="home-container">
 
@@ -13,6 +16,8 @@
                 to meaningful bracelet rosaries, every piece is made with care
                 and creativity.
             </p>
+
+            {{--link utk arahin user ke page catalog--}}
             <a href="/catalog" class="button-primary">Explore Our Catalog</a>
         </div>
         <img src="{{ asset('images/products/home.jpg') }}" alt="Handmade creations" class="hero-image">
@@ -28,24 +33,30 @@
         </div>
 
         <div class="product-grid">
+        {{--looping utk nampilin data produk--}}
             @forelse ($products as $product)
                 <article class="product-card">
                     <div class="product-image">
+                    {{--ambil gambar dan nama produk dr database--}}
                         <img
                             src="{{ asset($product->image) }}"
                             alt="{{ $product->name }}"
                         >
                     </div>
 
+                    {{--ambil nama dan deskripsi produk dr database--}}
                     <h3>{{ $product->name }}</h3>
                     <p>{{ $product->description }}</p>
                 </article>
+            
+            {{--jika g ada produk yg ditampilin--}}
             @empty
                 <p>No products available yet.</p>
             @endforelse
         </div>
     </section>
 
+    {{--nampilin info keunggulan artuscatus--}}
     <section class="section about-section">
         <div class="section-intro">
             <h2>Why Artus Catus?</h2>
@@ -80,6 +91,7 @@
         </div>
     </section>
 
+    {{--nampilin testimoni customer dr database--}}
     <section class="section testimonials-section">
         <div class="section-intro">
             <h2>Testimonials</h2>
@@ -90,16 +102,19 @@
         </div>
 
         <div class="testimonials-grid">
+        {{--looping utk nampilin data testimoni--}}
             @forelse ($testimonials as $testimonial)
                 <article class="testimonial-card">
 
                     <div class="testimonial-content">
                         <div class="testimonial-rating">
+                        {{--looping utk nampilin bintang sesuai rating yg dikasih customer--}}
                             @for ($i = 1; $i <= $testimonial->rating; $i++)
                                 <span>⭐</span>
                             @endfor
                         </div>
 
+                        {{--ambil testimoni dr database--}}
                         <p>
                             "{{ $testimonial->message }}"
                         </p>

@@ -11,6 +11,9 @@ class FaqSeeder extends Seeder
      */
     public function run(): void
     {
+
+    //pake model Faq utk masukin 1 data faq ke database
+    //method create() akan membuat data baru di tabel faqs dengan data yg diberikan dalam bentuk array
         Faq::create([
             'question' => 'How can I place an order?',
             'answer' => 'You can browse our catalog,
