@@ -18,10 +18,24 @@
             </a>
 
             <div class="navbar-menu">
-                <a href="/">Home</a>
-                <a href="/catalog">Catalog</a>
-                <a href="/about">About Us</a>
-                <a href="/contact">Contact</a>
+                <a href="/" class="{{ request()->is('/') ? 'active' : '' }}">Home</a>
+                <a href="/catalog" class="{{ request()->is('catalog*') || request()->is('categories*') ? 'active' : '' }}">Catalog</a>
+                <a href="/about" class="{{ request()->is('about') ? 'active' : '' }}">About Us</a>
+                <a href="/contact" class="{{ request()->is('contact') ? 'active' : '' }}">Contact</a>
+
+                @auth
+                    @if (auth()->user()->role === 'admin')
+                        <a href="/admin" class="{{ request()->is('admin') || request()->is('products*') ? 'active' : '' }}">Dashboard</a>
+                    @endif
+                    <form action="/logout" method="POST" class="navbar-logout-form">
+                        @csrf
+                        <button type="submit" class="navbar-logout-btn">Logout</button>
+                    </form>
+                @endauth
+
+                @guest
+                    <a href="/login" class="{{ request()->is('login') ? 'active' : '' }}">Login</a>
+                @endguest
             </div>
         </nav>
     </header>

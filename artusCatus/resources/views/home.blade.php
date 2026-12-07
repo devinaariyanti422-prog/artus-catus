@@ -36,17 +36,21 @@
         {{--looping utk nampilin data produk--}}
             @forelse ($products as $product)
                 <article class="product-card">
-                    <div class="product-image">
-                    {{--ambil gambar dan nama produk dr database--}}
-                        <img
-                            src="{{ asset($product->image) }}"
-                            alt="{{ $product->name }}"
-                        >
-                    </div>
+                    <a href="/catalog/{{ $product->id }}" class="product-card-link">
+                        <div class="product-image">
+                        {{--ambil gambar dan nama produk dr database--}}
+                            @if ($product->image)
+                                <img
+                                    src="{{ asset('storage/' . $product->image) }}"
+                                    alt="{{ $product->name }}"
+                                >
+                            @endif
+                        </div>
 
-                    {{--ambil nama dan deskripsi produk dr database--}}
-                    <h3>{{ $product->name }}</h3>
-                    <p>{{ $product->description }}</p>
+                        {{--ambil nama dan deskripsi produk dr database--}}
+                        <h3>{{ $product->name }}</h3>
+                        <p>{{ $product->description }}</p>
+                    </a>
                 </article>
             
             {{--jika g ada produk yg ditampilin--}}
