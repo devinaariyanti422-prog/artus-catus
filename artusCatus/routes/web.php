@@ -10,9 +10,10 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\TestimonialController;
 use App\Http\Middleware\AdminOnly;
+use App\Http\Middleware\CustomerOnly;
 use Illuminate\Support\Facades\Route;
 
-// Public routes
+// === Public Routes ===
 Route::get('/', [HomeController::class, 'home'])->name('home');
 Route::get('/about', [AboutUsController::class, 'about'])->name('about');
 Route::get('/catalog', [CatalogController::class, 'index'])->name('catalog.index');
@@ -20,20 +21,34 @@ Route::get('/catalog/{catalog}', [CatalogController::class, 'show'])->name('cata
 Route::get('/categories/{category:slug}', [CategoryController::class, 'show'])->name('categories.show');
 Route::get('/contact', [ContactController::class, 'contact'])->name('contact');
 
-// Login routes 
-Route::view('/login', 'login')->name('login');
-Route::post('/login', [AuthController::class, 'login'])
-    ->middleware('throttle:5,1');
+// === Guest Auth Routes (hanya untuk yang belum login) ===
+Route::middleware('guest')->group(function () {
+    Route::view('/login', 'login')->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
 
-// Protected routes (harus login)
+    Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+    Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:5,1');
+});
+
+// === Authenticated Routes ===
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-    Route::post('/testimonials', [TestimonialController::class, 'store'])->name('testimonials.store');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });
 
-// Admin only routes 
+// === Customer Only Routes (role = 'user') ===
+Route::middleware(['auth', CustomerOnly::class])->group(function () {
+    Route::post('/testimonials', [TestimonialController::class, 'store'])->name('testimonials.store');
+    // Hari 2 & 3: Cart, Checkout, My Orders, Reviews akan ditaruh di sini
+});
+
+// === Admin Only Routes (role = 'admin') ===
 Route::middleware(['auth', AdminOnly::class])->group(function () {
-    Route::get('/admin', [DashboardController::class, 'admin'])->name('admin');
+    // Route lama dipertahankan sementara agar link di admin.blade.php tidak patah sebelum Hari 2
     Route::resource('products', ProductController::class);
+
+    Route::prefix('admin')->name('admin.')->group(function () {
+        Route::get('/', [DashboardController::class, 'admin'])->name('dashboard');
+        // Route admin baru (categories, faqs, products, variants, inventories, promotions, orders) ditaruh di sini
+    });
 });

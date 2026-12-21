@@ -8,6 +8,9 @@
         <p class="auth-subtitle">Sign in to your Artus Catus account</p>
 
         <form action="/login" method="POST" class="styled-form">
+            <p style="margin-top: 1rem; text-align: center; font-size: 0.9rem;">
+                Don't have an account? <a href="{{ route('register') }}">Register here</a>
+            </p>
             @csrf
 
             <div class="form-group">
