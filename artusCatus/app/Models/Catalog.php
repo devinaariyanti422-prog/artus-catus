@@ -8,23 +8,32 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Catalog extends Model
 {
+    protected $table = 'products';
+
     protected $fillable = [
         'category_id',
         'name',
+        'slug',
         'description',
-        'price',
+        'base_price',
+        'estimated_days',
+        'is_available',
         'image',
     ];
 
-    // Setiap Catalog dimiliki oleh 1 Category
+    // Sementara: agar view lama yang memanggil $product->price tetap jalan
+    public function getPriceAttribute()
+    {
+        return $this->base_price;
+    }
+
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
     }
 
-    // 1 Catalog dapat memiliki banyak Testimonial
     public function testimonials(): HasMany
     {
-        return $this->hasMany(Testimonial::class);
+        return $this->hasMany(Testimonial::class, 'catalog_id');
     }
 }
