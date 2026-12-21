@@ -13,28 +13,30 @@ class DatabaseSeeder extends Seeder
 
     public function run(): void
     {
-        // Buat akun admin (set role di trusted code sesuai PPT)
         $admin = User::firstOrCreate(
             ['email' => 'admin@artuscatus.com'],
             [
                 'name' => 'Admin Artus Catus',
+                'phone' => '08113525488',
                 'password' => Hash::make('admin1234'),
             ]
         );
         $admin->role = 'admin';
         $admin->save();
 
-        // Buat akun user biasa (default role: 'user')
         User::firstOrCreate(
             ['email' => 'user@artuscatus.com'],
             [
                 'name' => 'Customer Artus',
+                'phone' => '081234567890',
                 'password' => Hash::make('user1234'),
             ]
         );
 
         $this->call([
             CategorySeeder::class,
+            ProductSeeder::class,
+            VariantSeeder::class,
         ]);
     }
 }

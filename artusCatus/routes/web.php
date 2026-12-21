@@ -20,7 +20,7 @@ Route::get('/catalog/{catalog}', [CatalogController::class, 'show'])->name('cata
 Route::get('/categories/{category:slug}', [CategoryController::class, 'show'])->name('categories.show');
 Route::get('/contact', [ContactController::class, 'contact'])->name('contact');
 
-// Login routes (sesuai PPT Login & Middleware)
+// Login routes 
 Route::view('/login', 'login')->name('login');
 Route::post('/login', [AuthController::class, 'login'])
     ->middleware('throttle:5,1');
@@ -32,7 +32,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });
 
-// Admin only routes (harus login & role === 'admin')
+// Admin only routes 
 Route::middleware(['auth', AdminOnly::class])->group(function () {
     Route::get('/admin', [DashboardController::class, 'admin'])->name('admin');
     Route::resource('products', ProductController::class);
