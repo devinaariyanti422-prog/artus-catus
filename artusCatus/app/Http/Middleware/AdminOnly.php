@@ -9,7 +9,7 @@ class AdminOnly
 {
     public function handle(Request $request, Closure $next)
     {
-        if ($request->user()->role !== 'admin') {
+        if (! $request->user() || $request->user()->role !== 'admin') {
             abort(403);
         }
 

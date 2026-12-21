@@ -35,6 +35,7 @@
 
                 @guest
                     <a href="/login" class="{{ request()->is('login') ? 'active' : '' }}">Login</a>
+                    <a href="/register" class="{{ request()->is('register') ? 'active' : '' }}">Register</a>
                 @endguest
             </div>
         </nav>
