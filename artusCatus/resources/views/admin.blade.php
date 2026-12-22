@@ -13,6 +13,7 @@
         <div class="panel-actions">
             <a href="{{ route('admin.products.index') }}" class="button-primary btn-sm">Manage Products</a>
             <a href="{{ route('admin.products.create') }}" class="button-outline btn-sm">+ Add Product</a>
+            <a href="{{ route('admin.variant-options.index') }}" class="button-outline btn-sm">Variant Options</a>
         </div>
     </section>
 
