@@ -14,6 +14,7 @@ use App\Http\Middleware\CustomerOnly;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProductVariantController;
 use App\Http\Controllers\VariantOptionController;
+use App\Http\Controllers\InventoryController;
 
 // === Public Routes ===
 Route::get('/', [HomeController::class, 'home'])->name('home');
@@ -68,6 +69,9 @@ Route::middleware(['auth', AdminOnly::class])->group(function () {
         Route::post('products/{product}/variants', [ProductVariantController::class, 'store'])->name('products.variants.store');
         Route::get('products/{product}/variants/{variant}/edit', [ProductVariantController::class, 'edit'])->name('products.variants.edit');
         Route::put('products/{product}/variants/{variant}', [ProductVariantController::class, 'update'])->name('products.variants.update');
-        Route::delete('products/{product}/variants/{variant}', [ProductVariantController::class, 'destroy'])->name('products.variants.destroy');            
+        Route::delete('products/{product}/variants/{variant}', [ProductVariantController::class, 'destroy'])->name('products.variants.destroy');   
+        // Manajemen Stok Inventory (W-12)
+        Route::get('inventories', [InventoryController::class, 'index'])->name('inventories.index');
+        Route::patch('inventories/{inventory}', [InventoryController::class, 'update'])->name('inventories.update');              
     });
 });
