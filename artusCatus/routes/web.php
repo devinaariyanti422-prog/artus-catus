@@ -44,11 +44,16 @@ Route::middleware(['auth', CustomerOnly::class])->group(function () {
 
 // === Admin Only Routes (role = 'admin') ===
 Route::middleware(['auth', AdminOnly::class])->group(function () {
-    // Route lama dipertahankan sementara agar link di admin.blade.php tidak patah sebelum Hari 2
-    Route::resource('products', ProductController::class);
+    Route::redirect('/products', '/admin/products');
 
     Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/', [DashboardController::class, 'admin'])->name('dashboard');
-        // Route admin baru (categories, faqs, products, variants, inventories, promotions, orders) ditaruh di sini
+
+        // CRUD Produk + Aksi Galeri Multi-Foto
+        Route::resource('products', ProductController::class);
+        Route::patch('products/{product}/images/{image}/primary', [ProductController::class, 'setPrimaryImage'])
+            ->name('products.images.primary');
+        Route::delete('products/{product}/images/{image}', [ProductController::class, 'destroyImage'])
+            ->name('products.images.destroy');
     });
 });

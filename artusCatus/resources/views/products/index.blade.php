@@ -7,12 +7,12 @@
         <div>
             <span class="role-badge role-admin">ADMIN CRUD</span>
             <h1>Manage Products</h1>
-            <p>Search, add, update, or delete Artus Catus products and product images.</p>
+            <p>Search, add, update, or delete Artus Catus products and multi-photo galleries.</p>
         </div>
 
         <div class="panel-actions">
-            <a href="/products/create" class="button-primary btn-sm">+ Add New Product</a>
-            <a href="/admin" class="button-outline btn-sm">Back to Admin</a>
+            <a href="{{ route('admin.products.create') }}" class="button-primary btn-sm">+ Add New Product</a>
+            <a href="{{ route('admin.dashboard') }}" class="button-outline btn-sm">Back to Admin</a>
         </div>
     </section>
 
@@ -21,11 +21,11 @@
     @endif
 
     <section class="table-card">
-        <form action="/products" method="GET" class="search-form mb-table">
+        <form action="{{ route('admin.products.index') }}" method="GET" class="search-form mb-table">
             <input type="text" name="search" value="{{ request('search') }}" placeholder="Search product name...">
             <button type="submit" class="button-primary btn-sm">Search</button>
             @if (request('search'))
-                <a href="/products" class="button-outline btn-sm">Reset</a>
+                <a href="{{ route('admin.products.index') }}" class="button-outline btn-sm">Reset</a>
             @endif
         </form>
 
@@ -37,31 +37,47 @@
                         <th>Image</th>
                         <th>Product Name</th>
                         <th>Category</th>
-                        <th>Price</th>
+                        <th>Base Price &amp; Est.</th>
+                        <th>Status</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse ($products as $product)
+                        @php
+                            $thumb = $product->primaryImage?->image_url ?? $product->image;
+                        @endphp
                         <tr>
                             <td>#{{ $product->id }}</td>
                             <td>
-                                @if ($product->image)
-                                    <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}" class="table-thumb">
+                                @if ($thumb)
+                                    <img src="{{ asset('storage/' . $thumb) }}" alt="{{ $product->name }}" class="table-thumb">
                                 @else
                                     <span class="text-muted">No image</span>
                                 @endif
+                                <div class="table-subtext">{{ $product->images_count }} photo(s)</div>
                             </td>
                             <td>
                                 <strong>{{ $product->name }}</strong>
-                                <div class="table-subtext">{{ \Illuminate\Support\Str::limit($product->description, 60) }}</div>
+                                <div class="table-subtext">{{ \Illuminate\Support\Str::limit($product->description, 55) }}</div>
+                                <div class="table-subtext">{{ $product->variants_count }} variant(s)</div>
                             </td>
                             <td>{{ $product->category?->name ?? '-' }}</td>
-                            <td>Rp {{ number_format($product->price, 0, ',', '.') }}</td>
+                            <td>
+                                <strong>Rp {{ number_format($product->base_price, 0, ',', '.') }}</strong>
+                                <div class="table-subtext">PO ±{{ $product->estimated_days }} days</div>
+                            </td>
+                            <td>
+                                @if ($product->is_available)
+                                    <span style="background:#dcfce7;color:#166534;padding:3px 8px;border-radius:99px;font-size:0.78rem;font-weight:600;">Available</span>
+                                @else
+                                    <span style="background:#fee2e2;color:#991b1b;padding:3px 8px;border-radius:99px;font-size:0.78rem;font-weight:600;">Hidden</span>
+                                @endif
+                            </td>
                             <td class="table-actions">
-                                <a href="/catalog/{{ $product->id }}" class="btn-table">View</a>
-                                <a href="/products/{{ $product->id }}/edit" class="btn-table btn-edit">Edit</a>
-                                <form action="/products/{{ $product->id }}" method="POST" onsubmit="return confirm('Delete this product and its image?');">
+                                <a href="{{ route('catalog.show', $product->id) }}" class="btn-table">View</a>
+                                <a href="{{ route('admin.products.edit', $product) }}" class="btn-table btn-edit">Edit</a>
+                                <form action="{{ route('admin.products.destroy', $product) }}" method="POST" onsubmit="return confirm('Delete this product and all its gallery images?');">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn-table btn-delete">Delete</button>
@@ -70,7 +86,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6">No products found.</td>
+                            <td colspan="7">No products found.</td>
                         </tr>
                     @endforelse
                 </tbody>

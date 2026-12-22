@@ -36,4 +36,11 @@ class Catalog extends Model
     {
         return $this->hasMany(Testimonial::class, 'catalog_id');
     }
+
+    public function images(): HasMany
+    {
+        return $this->hasMany(ProductImage::class, 'product_id')
+            ->orderByDesc('is_primary')
+            ->orderBy('sort_order');
+    }
 }
