@@ -16,9 +16,61 @@
     @endif
 
     <section class="product-detail-card">
+        @php
+            // Kumpulkan semua URL foto dari tabel product_images
+            $galleryImages = $product->images
+                ->map(fn ($img) => asset('storage/' . $img->image_url))
+                ->values()
+                ->all();
+
+            // Fallback: kalau belum ada di product_images, pakai kolom lama $product->image
+            if (empty($galleryImages) && $product->image) {
+                $galleryImages = [asset('storage/' . $product->image)];
+            }
+        @endphp
+
         <div class="product-detail-image">
-            @if ($product->image)
-                <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}">
+            @if (! empty($galleryImages))
+                {{-- Area Foto Utama + Tombol Slide --}}
+                <div style="position: relative; width: 100%; overflow: hidden; border-radius: 14px;">
+                    <img id="slider-main-image"
+                         src="{{ $galleryImages[0] }}"
+                         alt="{{ $product->name }}"
+                         style="width: 100%; height: 360px; object-fit: cover; display: block; border-radius: 14px;">
+
+                    @if (count($galleryImages) > 1)
+                        <button type="button" id="slider-prev" aria-label="Previous photo"
+                                style="position:absolute; left:10px; top:50%; transform:translateY(-50%); background:rgba(22,50,79,0.75); color:#fff; border:none; width:36px; height:36px; border-radius:50%; font-size:20px; cursor:pointer; display:flex; align-items:center; justify-content:center;">
+                            &#8249;
+                        </button>
+
+                        <button type="button" id="slider-next" aria-label="Next photo"
+                                style="position:absolute; right:10px; top:50%; transform:translateY(-50%); background:rgba(22,50,79,0.75); color:#fff; border:none; width:36px; height:36px; border-radius:50%; font-size:20px; cursor:pointer; display:flex; align-items:center; justify-content:center;">
+                            &#8250;
+                        </button>
+
+                        <span id="slider-counter"
+                              style="position:absolute; bottom:10px; right:12px; background:rgba(15,23,42,0.72); color:#fff; padding:3px 10px; border-radius:99px; font-size:0.78rem; font-weight:600;">
+                            1 / {{ count($galleryImages) }}
+                        </span>
+                    @endif
+                </div>
+
+                {{-- Deretan Thumbnail di Bawah (hanya muncul jika foto lebih dari 1) --}}
+                @if (count($galleryImages) > 1)
+                    <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+                        @foreach ($galleryImages as $idx => $imgUrl)
+                            <button type="button"
+                                    class="slider-thumb"
+                                    data-index="{{ $idx }}"
+                                    style="padding:0; border:2px solid {{ $idx === 0 ? '#1e3a5f' : 'transparent' }}; border-radius:8px; overflow:hidden; cursor:pointer; background:none;">
+                                <img src="{{ $imgUrl }}"
+                                     alt="{{ $product->name }} photo {{ $idx + 1 }}"
+                                     style="width:64px; height:64px; object-fit:cover; display:block;">
+                            </button>
+                        @endforeach
+                    </div>
+                @endif
             @endif
         </div>
 
@@ -37,7 +89,7 @@
                 <a href="/contact" class="button-primary">Order via Contact</a>
                 @auth
                     @if (auth()->user()->role === 'admin')
-                        <a href="/products/{{ $product->id }}/edit" class="button-outline">Edit Product</a>
+                        <a href="{{ route('admin.products.edit', $product->id) }}" class="button-outline">Edit Product</a>
                     @endif
                 @endauth
             </div>
@@ -102,4 +154,44 @@
         @endguest
     </section>
 </div>
+
+@if (count($galleryImages) > 1)
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const slides = @json($galleryImages);
+        let currentIndex = 0;
+
+        const mainImg = document.getElementById('slider-main-image');
+        const counter = document.getElementById('slider-counter');
+        const prevBtn = document.getElementById('slider-prev');
+        const nextBtn = document.getElementById('slider-next');
+        const thumbs = document.querySelectorAll('.slider-thumb');
+
+        function showSlide(index) {
+            currentIndex = (index + slides.length) % slides.length;
+            mainImg.src = slides[currentIndex];
+            counter.textContent = (currentIndex + 1) + ' / ' + slides.length;
+
+            thumbs.forEach(function (thumb, i) {
+                thumb.style.borderColor = (i === currentIndex) ? '#1e3a5f' : 'transparent';
+            });
+        }
+
+        prevBtn.addEventListener('click', function () {
+            showSlide(currentIndex - 1);
+        });
+
+        nextBtn.addEventListener('click', function () {
+            showSlide(currentIndex + 1);
+        });
+
+        thumbs.forEach(function (thumb) {
+            thumb.addEventListener('click', function () {
+                showSlide(Number(thumb.dataset.index));
+            });
+        });
+    });
+</script>
+@endif
+
 @endsection

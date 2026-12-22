@@ -11,8 +11,8 @@
         </div>
 
         <div class="panel-actions">
-            <a href="/products" class="button-primary btn-sm">Manage Products</a>
-            <a href="/products/create" class="button-outline btn-sm">+ Add Product</a>
+            <a href="{{ route('admin.products.index') }}" class="button-primary btn-sm">Manage Products</a>
+            <a href="{{ route('admin.products.create') }}" class="button-outline btn-sm">+ Add Product</a>
         </div>
     </section>
 
@@ -38,7 +38,7 @@
     <section class="table-card">
         <div class="table-card-header">
             <h2>Latest Products</h2>
-            <a href="/products" class="product-detail-link">View All Products &rarr;</a>
+            <a href="{{ route('admin.products.index') }}" class="product-detail-link">View All Products &rarr;</a>
         </div>
 
         <div class="table-responsive">
@@ -65,7 +65,7 @@
                             <td>Rp {{ number_format($product->price, 0, ',', '.') }}</td>
                             <td class="table-actions">
                                 <a href="/catalog/{{ $product->id }}" class="btn-table">View</a>
-                                <a href="/products/{{ $product->id }}/edit" class="btn-table btn-edit">Edit</a>
+                                <a href="{{ route('admin.products.edit', $product->id) }}" class="btn-table btn-edit">Edit</a>
                             </td>
                         </tr>
                     @empty

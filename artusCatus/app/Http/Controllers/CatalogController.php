@@ -15,7 +15,7 @@ class CatalogController extends Controller
 
         $products = Catalog::with('category')
             ->where('name', 'like', '%' . $search . '%')
-            ->orderBy('id')
+            ->orderByDesc('id')
             ->paginate(5)
             ->withQueryString();
 
@@ -35,7 +35,7 @@ class CatalogController extends Controller
     // Route Model Binding: Laravel otomatis mengambil Catalog berdasarkan {catalog}
     public function show(Catalog $catalog)
     {
-        $catalog->load(['category', 'testimonials.user']);
+        $catalog->load(['category', 'testimonials.user', 'images']);
 
         return view('catalog-detail', [
             'title' => $catalog->name . ' | Artus Catus',

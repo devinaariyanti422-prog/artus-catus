@@ -25,7 +25,7 @@
 
                 @auth
                     @if (auth()->user()->role === 'admin')
-                        <a href="/admin" class="{{ request()->is('admin') || request()->is('products*') ? 'active' : '' }}">Dashboard</a>
+                        <a href="/admin" class="{{ request()->is('admin*') || request()->is('products*') ? 'active' : '' }}">Dashboard</a>
                     @endif
                     <form action="/logout" method="POST" class="navbar-logout-form">
                         @csrf
