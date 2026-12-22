@@ -14,6 +14,9 @@
             <a href="{{ route('admin.products.index') }}" class="button-primary btn-sm">Manage Products</a>
             <a href="{{ route('admin.products.create') }}" class="button-outline btn-sm">+ Add Product</a>
             <a href="{{ route('admin.variant-options.index') }}" class="button-outline btn-sm">Variant Options</a>
+            <a href="{{ route('admin.inventories.index') }}" class="button-outline btn-sm">
+                Inventory @if ($lowStockCount > 0) ({{ $lowStockCount }} Alert) @endif
+            </a>
         </div>
     </section>
 
@@ -35,6 +38,46 @@
             <p>Testimonials</p>
         </div>
     </section>
+
+    @if ($lowStockItems->isNotEmpty())
+        <section class="table-card" style="margin-bottom: 1.5rem; border-left: 4px solid #f59e0b;">
+            <div class="table-card-header">
+                <h2>Low Stock Alerts ({{ $lowStockCount }})</h2>
+                <a href="{{ route('admin.inventories.index', ['status' => 'alert']) }}" class="product-detail-link">
+                    Restock in Inventory &rarr;
+                </a>
+            </div>
+
+            <div class="table-responsive">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>SKU</th>
+                            <th>Product &amp; Variant</th>
+                            <th>Stock Left</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($lowStockItems as $item)
+                            <tr>
+                                <td><code>{{ $item->variant?->sku ?? '-' }}</code></td>
+                                <td><strong>{{ $item->name }}</strong></td>
+                                <td>{{ $item->quantity }} (min {{ $item->min_stock }})</td>
+                                <td>
+                                    @if ($item->availability === 'Habis')
+                                        <span style="background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:99px;font-size:0.75rem;font-weight:700;">Habis</span>
+                                    @else
+                                        <span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:99px;font-size:0.75rem;font-weight:700;">Hampir habis</span>
+                                    @endif
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    @endif
 
     <section class="table-card">
         <div class="table-card-header">
