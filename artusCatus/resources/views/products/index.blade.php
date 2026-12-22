@@ -77,6 +77,7 @@
                             <td class="table-actions">
                                 <a href="{{ route('catalog.show', $product->id) }}" class="btn-table">View</a>
                                 <a href="{{ route('admin.products.edit', $product) }}" class="btn-table btn-edit">Edit</a>
+                                <a href="{{ route('admin.products.variants.index', $product) }}" class="btn-table">Variants ({{ $product->variants_count }})</a>
                                 <form action="{{ route('admin.products.destroy', $product) }}" method="POST" onsubmit="return confirm('Delete this product and all its gallery images?');">
                                     @csrf
                                     @method('DELETE')

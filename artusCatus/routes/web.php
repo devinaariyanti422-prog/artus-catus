@@ -12,6 +12,8 @@ use App\Http\Controllers\TestimonialController;
 use App\Http\Middleware\AdminOnly;
 use App\Http\Middleware\CustomerOnly;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProductVariantController;
+use App\Http\Controllers\VariantOptionController;
 
 // === Public Routes ===
 Route::get('/', [HomeController::class, 'home'])->name('home');
@@ -55,5 +57,17 @@ Route::middleware(['auth', AdminOnly::class])->group(function () {
             ->name('products.images.primary');
         Route::delete('products/{product}/images/{image}', [ProductController::class, 'destroyImage'])
             ->name('products.images.destroy');
+        // CRUD Jenis Varian Fleksibel (W-11)
+        Route::get('variant-options', [VariantOptionController::class, 'index'])->name('variant-options.index');
+        Route::post('variant-options', [VariantOptionController::class, 'store'])->name('variant-options.store');
+        Route::put('variant-options/{variantOption}', [VariantOptionController::class, 'update'])->name('variant-options.update');
+        Route::delete('variant-options/{variantOption}', [VariantOptionController::class, 'destroy'])->name('variant-options.destroy');
+
+        // CRUD Varian Produk per Produk (W-11)
+        Route::get('products/{product}/variants', [ProductVariantController::class, 'index'])->name('products.variants.index');
+        Route::post('products/{product}/variants', [ProductVariantController::class, 'store'])->name('products.variants.store');
+        Route::get('products/{product}/variants/{variant}/edit', [ProductVariantController::class, 'edit'])->name('products.variants.edit');
+        Route::put('products/{product}/variants/{variant}', [ProductVariantController::class, 'update'])->name('products.variants.update');
+        Route::delete('products/{product}/variants/{variant}', [ProductVariantController::class, 'destroy'])->name('products.variants.destroy');            
     });
 });
